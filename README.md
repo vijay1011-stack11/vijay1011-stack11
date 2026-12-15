@@ -40,9 +40,9 @@ I also worked on two team projects. For **ECHO**, an offline peer-to-peer mesh n
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/"><img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=3fb8af" alt="LinkedIn"></a>
-  <a href="https://orcid.org/0009-0006-0511-9408"><img src="https://img.shields.io/badge/ORCID-0d1117?style=for-the-badge&logo=orcid&logoColor=3fb8af" alt="ORCID"></a>
-  <a href="https://www.pharmdaily.in/"><img src="https://img.shields.io/badge/PharmDaily-0d1117?style=for-the-badge&logo=vercel&logoColor=3fb8af" alt="PharmDaily"></a>
+  <a href="https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/"><img src="https://img.shields.io/badge/LinkedIn-0b0d1a?style=for-the-badge&logo=linkedin&logoColor=7c8cff" alt="LinkedIn"></a>
+  <a href="https://orcid.org/0009-0006-0511-9408"><img src="https://img.shields.io/badge/ORCID-0b0d1a?style=for-the-badge&logo=orcid&logoColor=7c8cff" alt="ORCID"></a>
+  <a href="https://www.pharmdaily.in/"><img src="https://img.shields.io/badge/PharmDaily-0b0d1a?style=for-the-badge&logo=vercel&logoColor=7c8cff" alt="PharmDaily"></a>
 </p>
 
 <p align="center">
