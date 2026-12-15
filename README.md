@@ -12,6 +12,14 @@ Quantum classifiers trained across several sites pick up each site's hardware no
 
 Under review at the *International Journal of Communication Systems* (Wiley). Code will be released after acceptance.
 
+### Experience
+
+**Data & Digital System Intern**, SATHLOKHAR Synergys E&C Global, Chennai (Aug – Nov 2026).
+Construction project data lived in separate spreadsheets, so I built a Streamlit dashboard that brings together schedule, budget and progress data for 20 active projects. I also trained a random forest on three years of data from about 60 completed projects to estimate schedule overruns a month ahead; 85% of its predictions on held-out projects landed within two weeks of the actual delay.
+
+**Intern**, Thinksemi Infotech, Chennai (Jun – Jul 2025).
+Wrote Python pipelines (Pandas, NumPy) to clean and analyse test logs from PCB assembly lines and flag anomalies, which cut manual defect triage time by over 20%.
+
 ### Worth opening
 
 [**edge-skin-lesion-compression**](https://github.com/vijay1011-stack11/edge-skin-lesion-compression): independent research. MobileNetV2 on HAM10000, compressed with quantization, pruning and QAT to **3.3× smaller** with no measurable loss in accuracy. It also surfaced a rare-class failure that aggregate metrics hid. Still chasing one open question: INT8 ran *slower* than float32 on x86 (10.7 ms vs 6.9 ms).
