@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Vijayabalaguroo S. Building ML that stays reliable when the hardware, the data or the network can't be trusted.">
+  <img src="assets/hero-light.svg" width="100%" alt="Vijayabalaguroo. Building ML that stays reliable when the hardware, the data or the network can't be trusted.">
 </picture>
 
 My work sits on one question: *how do you keep a model's decisions dependable when the conditions around it are not?* Sometimes that means compressing a model to run on limited compute. Sometimes it means making a model say how unsure it is, so a wrong answer gets flagged instead of trusted.
