@@ -22,7 +22,7 @@ Wrote Python pipelines (Pandas, NumPy) to clean and analyse test logs from PCB a
 
 ### Worth opening
 
-[**edge-skin-lesion-compression**](https://github.com/vijay1011-stack11/edge-skin-lesion-compression): independent research. MobileNetV2 on HAM10000, compressed with quantization, pruning and QAT to **3.3× smaller** with no measurable loss in accuracy. It also surfaced a rare-class failure that aggregate metrics hid. Still chasing one open question: INT8 ran *slower* than float32 on x86 (10.7 ms vs 6.9 ms).
+[**edge-skin-lesion-compression**](https://github.com/vijay1011-stack11/edge-skin-lesion-compression): independent research. MobileNetV2 on HAM10000, compressed with quantization, pruning and QAT to **3.3× smaller** with no measurable loss in accuracy. It also surfaced a rare-class failure that aggregate metrics hid. Still chasing one open question: INT8 ran *slower* than float32 on x86 (10.7 ms vs 6.9 ms). The full write-up is in the [technical report (PDF)](https://github.com/vijay1011-stack11/edge-skin-lesion-compression/blob/main/reports/technical_report.pdf).
 
 [**pharmdaily**](https://github.com/vijay1011-stack11/pharmdaily): [pharmdaily.in](https://www.pharmdaily.in/), a free pharmacology study site for BDS and MBBS students. Built solo, live, with Astro on Vercel, build-time content checks and Playwright tests.
 
@@ -30,10 +30,12 @@ Smaller builds: [Netflix data exploration](https://github.com/vijay1011-stack11/
 
 I also worked on two team projects. For **ECHO**, an offline peer-to-peer mesh network, I designed the message-batching protocol. For an **AI traffic management system**, I contributed to the YOLOv8 vehicle-detection module. Details are on [LinkedIn](https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/).
 
+In June 2025 I spent my evenings teaching aptitude reasoning and basic SQL to underprivileged students through the Don Bosco Vazhikaatti outreach program.
+
 ### Tools
 
 For research, Python with PennyLane, federated learning (FedAvg) and conformal prediction. For models on small hardware, TensorFlow/Keras, TensorFlow Lite and the TF Model Optimization toolkit, plus scikit-learn. For vision and data, YOLOv8, OpenCV, Pandas and Streamlit. For the web, Astro and Playwright.
 
 ---
 
-Find me on [LinkedIn](https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/) or [ORCID](https://orcid.org/0009-0006-0511-9408).
+Write to me at [vijayabalaguroo.sethu@gmail.com](mailto:vijayabalaguroo.sethu@gmail.com), or find me on [LinkedIn](https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/) and [ORCID](https://orcid.org/0009-0006-0511-9408).
