@@ -10,7 +10,7 @@ My work sits on one question: *how do you keep a model's decisions dependable wh
 **Federated Quantum Conformal Prediction (FQCP)**, my first journal paper, as first author (Nov 2026).
 Quantum classifiers trained across several sites pick up each site's hardware noise, and standard conformal prediction loses its coverage guarantee at the noisiest sites. FQCP weights each client's calibration scores by a measured noise index, so every client keeps calibrated prediction sets and the raw calibration data stays local. Applied to network intrusion detection on UNSW-NB15 and CIC-IDS2017.
 
-Under review at the *International Journal of Communication Systems* (Wiley). Code will be released after acceptance.
+Submitted to the *International Journal of Communication Systems* (Wiley). Code will be released after acceptance.
 
 ### Experience
 
