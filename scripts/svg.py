@@ -49,7 +49,11 @@ DARK = Theme("dark", wall="#1f2235", stripe="#23273c", shadow="#15172a", vignett
              steam="#e6edf3", mug="#e9e4d6", plate="#e9e4d6", cable="#d9d9d9",
              card="#161b2e", line="#2a3150", ink="#e6edf3", muted="#8b93b0", title="#56d364",
              blue="#7c86ff", coral="#f0715f", green="#56d364", yellow="#f2c14e")
-THEMES = (DARK,)
+LIGHT = Theme("light", wall="#dfe3f0", stripe="#d6dbeb", shadow="#b4bad0", vignette=.10, lamp=.16,
+              steam="#8088a3", mug="#5b67c9", plate="#fbfaf6", cable="#9aa0b4",
+              card="#f6f8fc", line="#d0d7e5", ink="#1f2437", muted="#59617a", title="#1a7f37",
+              blue="#4450d6", coral="#c2412d", green="#1a7f37", yellow="#8a6100")
+THEMES = (DARK, LIGHT)
 
 
 def font_face(*fonts: tuple[str, str]) -> str:
