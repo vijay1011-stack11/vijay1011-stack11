@@ -1,0 +1,52 @@
+name: Redraw images
+
+on:
+  schedule:
+    - cron: "37 17 * * *"   # 23:07 in India, so the graph includes the day's work
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/redraw.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - name: Draw with live numbers, without committing
+        run: python scripts/build.py --fetch && cat data/github.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  redraw:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: redraw
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests
+      - run: python scripts/build.py --fetch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the new images as the bot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets data
+          git diff --cached --quiet && exit 0
+          git commit -m "Redraw the profile images"
+          git push
