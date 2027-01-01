@@ -63,6 +63,22 @@ def pinboard(c: Canvas, days: dict[str, int]) -> None:
     c.rect(x + w - 39, y + 154, 24, 3, "#c9c4b6", 1)
 
 
+def bag(c: Canvas, x: float, y: float) -> None:
+    """My canvas messenger bag, hanging by its strap. (x, y) is the hook."""
+    canvas, fold, strap, leather = "#9d8b75", "#84735f", "#7c6c59", "#9a5226"
+    c.add(f'<g class="bag" style="transform-origin:{x}px {y}px"><g transform="translate({x} {y})">'
+          f'<path d="M-45 92Q-34 40 0 2Q34 40 47 92" stroke="{strap}" stroke-width="5" fill="none" stroke-linejoin="round"/>'
+          f'<path d="M-52 86q2-6 8-5q5 12 15 17q5 3 12 3h34q8 0 13-3q9-5 14-17q6-1 8 5q4 32 5 62q0 15-14 17h-86q-14-2-14-17q1-30 5-62z" fill="{canvas}"/>'
+          f'<path d="M-57 148q0 15 14 17h86q14-2 14-17q-3 9-14 10h-86q-11-1-14-10z" fill="{fold}"/>'
+          f'<path d="M-54.5 116h109" stroke="{fold}" stroke-width="1.6"/><path d="M-17 101h34" stroke="{fold}" stroke-width="1.4"/>')
+    c.rect(-42, 115, 4, 13, leather, 1, 'transform="rotate(12 -40 115)"')       # zip pull
+    c.add('<circle cx="-39" cy="115.5" r="1.8" fill="#c9cdd3"/>')
+    c.rect(28, 140, 14, 16, leather, 1)                                          # leather patch
+    c.rect(29.5, 141.5, 11, 13, "none", .5, 'stroke="#c98a55" stroke-width=".6" stroke-dasharray="1.5 1"')
+    c.add(f'<rect x="33" y="62" width="7" height="6" rx="1" fill="none" stroke="#c9cdd3" stroke-width="1.5" transform="rotate(66 36 65)"/></g></g>'
+          f'<circle cx="{x}" cy="{y}" r="3.5" fill="#8f96a3"/>')
+
+
 def draw(theme: Theme, days: dict[str, int]) -> str:
     c = room(WIDTH, HEIGHT, FLOOR, theme)
     posters.circuit(c, theme, 14, 14)
@@ -72,6 +88,7 @@ def draw(theme: Theme, days: dict[str, int]) -> str:
     c.rect(920, 0, 40, FLOOR, "#d9b47c")                    # the door
     c.rect(926, 150, 14, 7, "#a7a7a7", 2)
     pinboard(c, days)
+    bag(c, 288, 26)
     light_the_room(c, theme, .5, .45)
     return c.svg("My pinboard: my GitHub contribution graph on a pinned paper, next to posters of my FQCP paper",
                  font_face(*posters.FONTS) + CSS + posters.CSS_BOARD)
