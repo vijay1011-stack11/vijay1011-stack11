@@ -1,15 +1,15 @@
 {
- "commits": 222,
- "pull_requests": 30,
+ "commits": 224,
+ "pull_requests": 31,
  "latest": [
+  "README: remove the captions under the images",
   "README: say the images update through the day",
   "Rebuild the images and update the notes",
   "Redraw every three hours so new commits show up sooner",
   "Draw my canvas messenger bag in place of the tote",
   "Redraw the four FQCP posters around the pinboard",
   "Add five open-licence typefaces for the posters",
-  "Draw the images with my live GitHub numbers",
-  "Rewrite the README around the new images, with tests and notes"
+  "Draw the images with my live GitHub numbers"
  ],
  "days": {
   "2025-12-28": 0,
@@ -381,6 +381,6 @@
   "2026-12-29": 10,
   "2026-12-30": 10,
   "2026-12-31": 10,
-  "2027-01-01": 9
+  "2027-01-01": 13
  }
 }
