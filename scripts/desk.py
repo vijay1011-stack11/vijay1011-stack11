@@ -14,10 +14,16 @@ MAX_CHARS = 35          # longest commit subject that fits the monitor
 CAN_COLOURS = ("#8fdc9a", "#f2cf4a", "#c7c8d0", "#7fd6c8", "#3d5a99", "#b6e04a", "#f6a2b4",
                "#2a2f45", "#e9a93a", "#f08a4b", "#4fb3c9", "#3fa7b8", "#f5a03a")
 LIGHT_INK_CANS = {"#2a2f45", "#3d5a99", "#4fb3c9", "#3fa7b8", "#f08a4b"}
+CLOCK = (562, 82)       # centre of the wall clock
+CLOCK_HANDS = (("hour", 305, 4, 16, 3, "#14161f"), ("minute", 60, 2.6, 25, 3, "#14161f"), ("second", 0, 1.2, 26, 7, "#d93a3a"))
 
 CSS = """
 .charger{transform-origin:55px 211px;animation:swing 2.6s ease-in-out infinite alternate}
 @keyframes swing{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.live .hand{transform-origin:CLOCK_CENTRE;animation:turn 60s steps(60) infinite}
+.live .minute{animation:turn 3600s linear infinite}
+.live .hour{animation:turn 43200s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
 .leaves{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .steam{opacity:.5;animation:steam 2.1s ease-out infinite both}
@@ -56,6 +62,18 @@ def sockets(c: Canvas, theme: Theme) -> None:
     c.rect(53, 207, 4, 4, "#8f96a3")
     c.add(f'<g class="charger"><path d="M55 211q-3 22 0 44" stroke="{theme.cable}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
           f'<rect x="51.5" y="254" width="7" height="12" rx="2" fill="{theme.plate}"/><rect x="53" y="266" width="4" height="5" fill="#8f96a3"/></g>')
+
+
+def clock(c: Canvas, theme: Theme) -> None:
+    """A plain wall clock standing at 10:10. clock/api/desk.mjs turns the hands to the real time and adds "live", which starts them."""
+    x, y = CLOCK
+    c.add(f'<circle cx="{x + 2}" cy="{y + 4}" r="37" fill="{theme.shadow}"/><circle cx="{x}" cy="{y}" r="37" fill="#8a5530"/>'
+          f'<circle cx="{x}" cy="{y}" r="35" fill="#a2683c"/><circle cx="{x}" cy="{y}" r="32" fill="#f6f1e4"/><g id="clock">')
+    for name, angle, width, length, tail, colour in CLOCK_HANDS:
+        c.add(f'<g id="{name}" transform="rotate({angle} {x} {y})">')
+        c.rect(x - width / 2, y - length, width, length + tail, colour, width / 2, f'class="hand {name}"')
+        c.add("</g>")
+    c.add(f'</g><circle cx="{x}" cy="{y}" r="2.6" fill="#d93a3a"/>')
 
 
 def desk(c: Canvas) -> None:
@@ -176,6 +194,7 @@ def draw(theme: Theme, commits: list[str]) -> str:
         c.add(f'<g transform="translate({x} {y}) scale({POSTER_SCALE})">')
         poster(c, theme, 0, 0)
         c.add("</g>")
+    clock(c, theme)
     c.add(f'<g transform="translate(0 {WALL})">')
     sockets(c, theme)
     desk(c)
@@ -187,5 +206,6 @@ def draw(theme: Theme, commits: list[str]) -> str:
     can_shelf(c)
     c.add("</g>")
     light_the_room(c, theme, .37, .5)
-    css = font_face(ANTON, *posters.FONTS) + CSS.replace("LOG_HEIGHT", str(log_height)) + posters.CSS_DESK
+    css = CSS.replace("LOG_HEIGHT", str(log_height)).replace("CLOCK_CENTRE", f"{CLOCK[0]}px {CLOCK[1]}px")
+    css = font_face(ANTON, *posters.FONTS) + css + posters.CSS_DESK
     return c.svg("My desk: posters of my projects, a shelf of cans, and my latest commits on the monitor", css)
