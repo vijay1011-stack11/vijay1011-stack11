@@ -11,13 +11,11 @@ Final-year CSE student at SRM IST, Chennai, graduating in 2027.
   <source media="(prefers-color-scheme: dark)" srcset="assets/desk-dark.svg">
   <img src="assets/desk-light.svg" width="100%" alt="My desk: posters of my projects, a shelf of cans, and my latest commits on the monitor">
 </picture>
-<sub>My desk: posters of my projects, and my latest commits on the monitor.</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
   <img src="assets/stats-light.svg" width="100%" alt="My GitHub in the last year: commits, pull requests, active days and best streak">
 </picture>
-<sub>My last 12 months on GitHub, updated through the day.</sub>
 
 My work sits on one question: *how do you keep a model's decisions dependable when the conditions around it are not?* Sometimes that means compressing a model to run on limited compute. Sometimes it means making a model say how unsure it is, so a wrong answer gets flagged instead of trusted.
 
@@ -57,8 +55,7 @@ Research: Python, PennyLane, federated learning (FedAvg), conformal prediction. 
   <source media="(prefers-color-scheme: dark)" srcset="assets/board-dark.svg">
   <img src="assets/board-light.svg" width="100%" alt="My pinboard: my GitHub contribution graph on a pinned paper, next to posters of my FQCP paper">
 </picture>
-<sub>The board by my door: my GitHub activity next to my FQCP paper, redrawn through the day. <a href="docs/images.md">How these images are made</a>.</sub>
 
 ---
 
-[Email](mailto:vijayabalaguroo.sethu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/) · [ORCID](https://orcid.org/0009-0006-0511-9408)
+[Email](mailto:vijayabalaguroo.sethu@gmail.com) · [LinkedIn](https://www.linkedin.com/in/vijayabalaguroo-s-593b582b3/) · [ORCID](https://orcid.org/0009-0006-0511-9408) · [How the images are made](docs/images.md)
