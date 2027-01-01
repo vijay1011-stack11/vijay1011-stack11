@@ -2,7 +2,7 @@ name: Redraw images
 
 on:
   schedule:
-    - cron: "37 17 * * *"   # 23:07 in India, so the graph includes the day's work
+    - cron: "37 */3 * * *"   # every three hours; commits only when something changed
   workflow_dispatch:
   push:
     branches: [main]
