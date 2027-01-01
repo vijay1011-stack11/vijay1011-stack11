@@ -2,14 +2,14 @@
  "commits": 224,
  "pull_requests": 31,
  "latest": [
-  "README: remove the captions under the images",
-  "README: say the images update through the day",
-  "Rebuild the images and update the notes",
-  "Redraw every three hours so new commits show up sooner",
-  "Draw my canvas messenger bag in place of the tote",
-  "Redraw the four FQCP posters around the pinboard",
-  "Add five open-licence typefaces for the posters",
-  "Draw the images with my live GitHub numbers"
+  "README: show the desk with the live clock",
+  "Build the clock on its first deployment, then only when it changes",
+  "Notes: how the clock works",
+  "Test the hand angles, the Indian time offset and the fallback",
+  "Never cache the live image, and fall back to the plain one",
+  "Serve the desk image with the clock at the current time in India",
+  "Draw a wall clock between the desk and the can shelf",
+  "README: remove the captions under the images"
  ],
  "days": {
   "2025-12-28": 0,
