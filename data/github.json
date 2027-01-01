@@ -1,15 +1,15 @@
 {
- "commits": 215,
- "pull_requests": 29,
+ "commits": 222,
+ "pull_requests": 30,
  "latest": [
+  "README: say the images update through the day",
+  "Rebuild the images and update the notes",
+  "Redraw every three hours so new commits show up sooner",
+  "Draw my canvas messenger bag in place of the tote",
+  "Redraw the four FQCP posters around the pinboard",
+  "Add five open-licence typefaces for the posters",
   "Draw the images with my live GitHub numbers",
-  "Rewrite the README around the new images, with tests and notes",
-  "Redraw the images daily from my public GitHub activity",
-  "Add a light theme for every image",
-  "Draw the pinboard, stats strip, name and project cards",
-  "Draw the desk scene: posters, commit monitor and can shelf",
-  "Add an SVG toolkit with embedded open-licence fonts",
-  "README: the Pharm Court format"
+  "Rewrite the README around the new images, with tests and notes"
  ],
  "days": {
   "2025-12-28": 0,
@@ -380,6 +380,7 @@
   "2026-12-28": 13,
   "2026-12-29": 10,
   "2026-12-30": 10,
-  "2026-12-31": 10
+  "2026-12-31": 10,
+  "2027-01-01": 9
  }
 }
