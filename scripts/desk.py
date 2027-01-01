@@ -1,48 +1,29 @@
-"""The desk scene: project posters, a monitor with my latest commits, and the can shelf."""
+"""The desk scene: a monitor with my latest commits, a charger that swings, and the can shelf."""
 from __future__ import annotations
 
 import html
 
+import posters
 from svg import ANTON, Canvas, Theme, font_face, light_the_room, room
 
-WIDTH, HEIGHT, FLOOR = 960, 360, 300
-LINE_HEIGHT = 12        # terminal lines
-MAX_CHARS = 32          # longest commit subject that fits the monitor
+WIDTH, HEIGHT, FLOOR = 960, 420, 360
+POSTER_SCALE = .88
+WALL = 60               # wall above the furniture, so the posters have room
+LINE_HEIGHT = 13        # terminal lines
+MAX_CHARS = 35          # longest commit subject that fits the monitor
 CAN_COLOURS = ("#8fdc9a", "#f2cf4a", "#c7c8d0", "#7fd6c8", "#3d5a99", "#b6e04a", "#f6a2b4",
                "#2a2f45", "#e9a93a", "#f08a4b", "#4fb3c9", "#3fa7b8", "#f5a03a")
 LIGHT_INK_CANS = {"#2a2f45", "#3d5a99", "#4fb3c9", "#3fa7b8", "#f08a4b"}
 
 CSS = """
+.charger{transform-origin:55px 211px;animation:swing 2.6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
 .leaves{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 .steam{opacity:.5;animation:steam 2.1s ease-out infinite both}
 @keyframes steam{0%{opacity:0;transform:translateY(4px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-10px)}}
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.gavel{transform-box:fill-box;transform-origin:50% 100%;animation:gavel 2.4s infinite}
-@keyframes gavel{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(-28deg)}85%{transform:rotate(6deg)}}
-.capsule{animation:bob 3s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
-.moonglow{animation:moonglow 3s ease-in-out infinite alternate}
-@keyframes moonglow{from{opacity:.1}to{opacity:.4}}
-.star{animation:twinkle 2.1s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.15}}
-.big-model{transform-box:fill-box;transform-origin:0 100%;animation:shrink 4s ease-in-out infinite}
-@keyframes shrink{0%,20%{transform:scale(1)}50%,80%{transform:scale(.55)}100%{transform:scale(1)}}
-.small-model{animation:appear 4s ease-in-out infinite}
-@keyframes appear{0%,30%{opacity:.25}50%,80%{opacity:1}100%{opacity:.25}}
-.node{animation:node 1.2s ease-in-out infinite alternate}
-@keyframes node{from{opacity:.5}to{opacity:1}}
-.message{animation:message 2.4s linear infinite}
-@keyframes message{0%,100%{transform:translate(0,0)}29%{transform:translate(12px,12px)}58%{transform:translate(24px,0)}}
-.car{animation:drive 4s ease-in-out infinite alternate}
-@keyframes drive{from{transform:translateX(-3px)}to{transform:translateX(6px)}}
-.signal{animation:signal 6s steps(1) infinite}
-@keyframes signal{0%{opacity:1}33%,100%{opacity:.18}}
-.flashcard{transform-box:fill-box;transform-origin:center;animation:flip 3.5s ease-in-out infinite}
-@keyframes flip{0%,40%{transform:scaleX(1)}50%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
-.start-light{animation:start-light 5s steps(1) infinite both}
-@keyframes start-light{0%{opacity:.15}10%,60%{opacity:1}70%,100%{opacity:.15}}
 .log{animation:scroll 20s linear infinite}
 @keyframes scroll{to{transform:translateY(-LOG_HEIGHTpx)}}
 .cursor{animation:blink 1s steps(1) infinite}
@@ -64,117 +45,17 @@ def shorten(subject: str) -> str:
     return subject if len(subject) <= MAX_CHARS else subject[:MAX_CHARS].rstrip() + "…"
 
 
-# ---------------------------------------------------------------- posters
-def race_poster(c: Canvas, theme: Theme) -> None:
-    c.poster(70, 30, 70, 96, "#141519", theme, border=True)
-    for k in range(5):
-        c.rect(76 + k * 12, 38, 10, 18, "#26272d", 2)
-        c.add(f'<circle class="start-light" style="animation-delay:{k * .5:.1f}s" cx="{81 + k * 12}" cy="47" r="3.6" fill="#ff3b30"/>')
-    c.text(105, 70, "LIGHTS", 14, "#f6f1e4")
-    c.text(105, 84, "OUT", 14, "#ff3b30")
-    c.add('<path d="M78 104h52l-4-6-16-3-6-5h-11l-4 6h-8z" fill="#e10600"/><rect x="124" y="94" width="4" height="10" fill="#e10600"/>'
-          '<circle cx="88" cy="106" r="4.5" fill="#111"/><circle cx="120" cy="106" r="4.5" fill="#111"/>')
-    for col in range(10):
-        for row in range(2):
-            c.rect(73 + col * 6.4, 114 + row * 4, 3.2, 4, "#f6f1e4" if (col + row) % 2 else "#141519")
-
-
-def drug_of_the_day_poster(c: Canvas, theme: Theme) -> None:
-    c.add('<g transform="translate(190 4) scale(.75) translate(-152 -22)">')
-    c.poster(152, 22, 80, 64, "#10142a", theme, border=True)
-    c.add('<g class="capsule"><g transform="rotate(-25 192 48)"><rect x="168" y="38" width="48" height="20" rx="10" fill="#f6f1e4"/>'
-          '<path d="M178 38h14v20h-14a10 10 0 0 1 0-20z" fill="#2cd2bf"/>'
-          '<rect x="172" y="41" width="30" height="3" rx="1.5" fill="#fff" opacity=".7"/></g></g>')
-    c.text(192, 80, "DRUG OF THE DAY", 9, "#2cd2bf")
-    c.add("</g>")
-
-
-def pharm_court_poster(c: Canvas, theme: Theme) -> None:
-    c.add('<g transform="translate(262 2) scale(.52) translate(-70 -30)">')
-    c.poster(70, 30, 70, 96, "#8f1d1d", theme, border=True)
-    c.add('<g transform="rotate(-35 105 76)"><g class="gavel"><rect x="101" y="62" width="6" height="40" rx="2" fill="#e9c38a"/>'
-          '<rect x="89" y="54" width="30" height="14" rx="3" fill="#5a3214"/><rect x="92" y="54" width="4" height="14" fill="#c9a24a"/>'
-          '<rect x="112" y="54" width="4" height="14" fill="#c9a24a"/></g></g>')
-    c.rect(84, 104, 42, 5, "#5a3214", 2)
-    c.text(105, 46, "PHARM", 13, "#f6f1e4")
-    c.text(105, 122, "COURT", 13, "#f4c95d")
-    c.add("</g>")
-
-
-def wolf_poster(c: Canvas, theme: Theme) -> None:
-    c.add('<g transform="translate(312 4) scale(.68) translate(-318 -24)">')
-    c.poster(318, 24, 76, 70, "#1d2c4d", theme, border=True)
-    c.add('<circle class="moonglow" cx="370" cy="44" r="20" fill="#f4e3b5" opacity=".25"/>')
-    for x, y, r, delay in ((332, 36, 1.4, 0), (345, 50, 1.1, .7), (388, 70, 1.2, 1.4)):
-        c.add(f'<circle class="star" style="animation-delay:{delay}s" cx="{x}" cy="{y}" r="{r}" fill="#fff"/>')
-    c.add('<circle cx="370" cy="44" r="14" fill="#f4e3b5"/>'
-          '<path d="M322 90v-10l18-6 6-14 4 4 2-8 4 12 10 8 20 6v8z" fill="#0d1526"/></g>')
-
-
-def edge_ai_poster(c: Canvas, theme: Theme) -> None:
-    """edge-skin-lesion-compression: 8,683 KB to 2,646 KB."""
-    c.poster(406, 40, 56, 80, "#10142a", theme, border=True)
-    c.text(434, 54, "EDGE AI", 10, "#9ece6a")
-    c.rect(411, 62, 18, 30, "#566fd6", 2, 'class="big-model"')
-    c.rect(443, 76, 10, 16, "#9ece6a", 2, 'class="small-model"')
-    c.add('<path d="M433 82h6l-2-3m2 3l-2 3" stroke="#e6edf3" stroke-width="1.4" fill="none"/>')
-    c.text(420, 103, "8.7 MB", 6.5, "#a8bdf0")
-    c.text(448, 103, "2.6 MB", 6.5, "#9ece6a")
-    c.text(434, 115, "3.3× SMALLER", 7, "#e6edf3")
-
-
-def echo_poster(c: Canvas, theme: Theme) -> None:
-    """ECHO: an offline mesh network, with a message going round the nodes."""
-    nodes = ((160, 100), (172, 112), (184, 100))
-    c.add('<g transform="translate(404 126) scale(.7) translate(-152 -94)">')
-    c.poster(152, 94, 80, 26, "#16324a", theme, border=True)
-    for (x1, y1), (x2, y2) in zip(nodes, nodes[1:] + nodes[:1]):
-        c.add(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#7fd6c8" stroke-width="1"/>')
-    for i, (x, y) in enumerate(nodes):
-        c.add(f'<circle class="node" style="animation-delay:{i * .4:.1f}s" cx="{x}" cy="{y}" r="3" fill="#7fd6c8"/>')
-    c.add('<circle class="message" cx="160" cy="100" r="1.6" fill="#fff"/>')
-    c.text(212, 111, "ECHO", 14, "#e6edf3")
-    c.add("</g>")
-
-
-def traffic_poster(c: Canvas, theme: Theme) -> None:
-    """Smart traffic: a detected car and a light that changes."""
-    c.poster(610, 4, 60, 50, "#1b1d26", theme, border=True)
-    c.add('<g class="car">')
-    c.rect(616, 30, 26, 10, "#d6b04a", 3)
-    c.add('<circle cx="621" cy="41" r="3" fill="#111"/><circle cx="637" cy="41" r="3" fill="#111"/>')
-    c.rect(613, 25, 32, 19, "none", 1, 'stroke="#f0715f" stroke-width="1.5"')
-    c.text(629, 23, "CAR 0.94", 6, "#f0715f")
-    c.add("</g>")
-    c.rect(653, 10, 11, 30, "#30344a", 3)
-    for y, colour, delay in ((16, "#ff453a", -4), (25, "#ffd60a", -2), (34, "#56d364", 0)):
-        c.add(f'<circle class="signal" style="animation-delay:{delay}s" cx="658.5" cy="{y}" r="3" fill="{colour}"/>')
-    c.text(640, 51, "YOLOV8", 6, "#a8bdf0")
-
-
-def pharmdaily_poster(c: Canvas, theme: Theme) -> None:
-    c.poster(830, 26, 70, 90, "#0f3b36", theme, border=True)
-    c.rect(848, 36, 34, 58, "#10142a", 5)
-    c.rect(851, 41, 28, 46, "#e9fffb", 2)
-    c.rect(854, 46, 22, 3, "#2cd2bf", 1)
-    c.rect(854, 53, 18, 2, "#9aa0a8", 1)
-    c.rect(854, 58, 20, 2, "#9aa0a8", 1)
-    c.add('<g class="flashcard">')
-    c.rect(854, 66, 22, 14, "#2cd2bf", 2)
-    c.text(865, 76, "FLIP", 7, "#0f3b36")
-    c.add("</g>")
-    c.text(865, 104, "PHARMDAILY", 9, "#e9fffb")
-    c.text(865, 113, "600+ FOLLOWERS", 6, "#2cd2bf")
-
-
 # ---------------------------------------------------------------- furniture
 def sockets(c: Canvas, theme: Theme) -> None:
     c.rect(40, 150, 34, 30, theme.plate, 3)
     c.rect(46, 158, 8, 8, "#b8b1a2", 2)
     c.rect(58, 158, 8, 8, "#b8b1a2", 2)
     c.rect(40, 186, 34, 26, theme.plate, 3)
-    c.rect(52, 192, 6, 10, "#4a4a4a", 1)
-    c.rect(54, 212, 2, 40, theme.cable)
+    # the charger hangs from the socket and swings
+    c.rect(49, 189, 12, 19, "#c3c8d2", 2)
+    c.rect(53, 207, 4, 4, "#8f96a3")
+    c.add(f'<g class="charger"><path d="M55 211q-3 22 0 44" stroke="{theme.cable}" stroke-width="2.4" fill="none" stroke-linecap="round"/>'
+          f'<rect x="51.5" y="254" width="7" height="12" rx="2" fill="{theme.plate}"/><rect x="53" y="266" width="4" height="5" fill="#8f96a3"/></g>')
 
 
 def desk(c: Canvas) -> None:
@@ -212,18 +93,18 @@ def coffee(c: Canvas, theme: Theme) -> None:
 
 def monitor(c: Canvas, commits: list[str]) -> int:
     """Terminal scrolling through the commits. Returns the height of one full pass."""
-    mono = 'font-family="ui-monospace,Menlo,Consolas,monospace" font-size="9"'
+    mono = 'font-family="ui-monospace,Menlo,Consolas,monospace" font-size="10"'
     lines = []
     for subject in commits:
         lines += [("$ git log -1 --oneline", "#7d8590"), (shorten(subject), "#9ece6a")]
     c.rect(280, 160, 10, 18, "#30344a")
-    c.rect(175, 58, 220, 106, "#30344a", 6)
-    c.rect(183, 66, 204, 90, "#0b1020", 3)
-    c.add('<clipPath id="screen"><rect x="183" y="68" width="204" height="72"/></clipPath><g clip-path="url(#screen)"><g class="log">')
+    c.rect(157, 40, 252, 126, "#30344a", 6)
+    c.rect(165, 48, 236, 110, "#0b1020", 3)
+    c.add('<clipPath id="screen"><rect x="165" y="50" width="236" height="90"/></clipPath><g clip-path="url(#screen)"><g class="log">')
     for i, (line, colour) in enumerate(lines * 2):          # twice, so the loop has no gap
-        c.add(f'<text x="190" y="{80 + i * LINE_HEIGHT}" fill="{colour}" {mono}>{html.escape(line)}</text>')
-    c.add(f'</g></g><text x="190" y="151" fill="#7d8590" {mono}>$</text>')
-    c.rect(201, 143, 5, 9, "#e6e6e6", 0, 'class="cursor"')
+        c.add(f'<text x="173" y="{63 + i * LINE_HEIGHT}" fill="{colour}" {mono}>{html.escape(line)}</text>')
+    c.add(f'</g></g><text x="173" y="152" fill="#7d8590" {mono}>$</text>')
+    c.rect(185, 143, 6, 10, "#e6e6e6", 0, 'class="cursor"')
     return len(lines) * LINE_HEIGHT
 
 
@@ -242,8 +123,8 @@ def race_car(c: Canvas) -> None:
 def lamp(c: Canvas) -> None:
     c.add('<defs><radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/>'
           '<stop offset="1" stop-color="#ffcf70" stop-opacity="0"/></radialGradient></defs>'
-          '<circle class="lamp" cx="408" cy="160" r="46" fill="url(#glow)"/><circle cx="408" cy="168" r="13" fill="#fff1c8"/>')
-    c.rect(398, 178, 20, 6, "#2d2f3d", 2)
+          '<circle class="lamp" cx="422" cy="160" r="46" fill="url(#glow)"/><circle cx="422" cy="168" r="13" fill="#fff1c8"/>')
+    c.rect(412, 178, 20, 6, "#2d2f3d", 2)
 
 
 def can_shelf(c: Canvas) -> None:
@@ -289,9 +170,13 @@ def can(c: Canvas, x: int, shelf: int, i: int) -> None:
 
 def draw(theme: Theme, commits: list[str]) -> str:
     c = room(WIDTH, HEIGHT, FLOOR, theme)
-    for poster in (race_poster, drug_of_the_day_poster, pharm_court_poster, wolf_poster,
-                   edge_ai_poster, echo_poster, traffic_poster, pharmdaily_poster):
-        poster(c, theme)
+    for poster, x, y in ((posters.lights_out, 32, 70), (posters.drug_of_the_day, 146, 8), (posters.pharm_court, 224, 8),
+                         (posters.wolf, 304, 14), (posters.edge_ai, 428, 12), (posters.echo, 436, 120),
+                         (posters.smart_traffic, 654, 18), (posters.pharmdaily, 826, 72)):
+        c.add(f'<g transform="translate({x} {y}) scale({POSTER_SCALE})">')
+        poster(c, theme, 0, 0)
+        c.add("</g>")
+    c.add(f'<g transform="translate(0 {WALL})">')
     sockets(c, theme)
     desk(c)
     plant(c)
@@ -300,6 +185,7 @@ def draw(theme: Theme, commits: list[str]) -> str:
     race_car(c)
     lamp(c)
     can_shelf(c)
+    c.add("</g>")
     light_the_room(c, theme, .37, .5)
-    css = font_face(ANTON) + CSS.replace("LOG_HEIGHT", str(log_height))
+    css = font_face(ANTON, *posters.FONTS) + CSS.replace("LOG_HEIGHT", str(log_height)) + posters.CSS_DESK
     return c.svg("My desk: posters of my projects, a shelf of cans, and my latest commits on the monitor", css)
