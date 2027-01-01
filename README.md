@@ -8,8 +8,8 @@
 Final-year CSE student at SRM IST, Chennai, graduating in 2027.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/desk-dark.svg">
-  <img src="assets/desk-light.svg" width="100%" alt="My desk: posters of my projects, a shelf of cans, and my latest commits on the monitor">
+  <source media="(prefers-color-scheme: dark)" srcset="https://vijay-readme-clock-rho.vercel.app/api/desk?theme=dark">
+  <img src="https://vijay-readme-clock-rho.vercel.app/api/desk?theme=light" width="100%" alt="My desk: posters of my projects, a shelf of cans, and my latest commits on the monitor">
 </picture>
 
 <picture>
